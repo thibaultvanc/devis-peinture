@@ -1,0 +1,141 @@
+@charset "utf-8";
+/* CSS Document */
+
+/*
+** Sidebar
+*/
+
+body > .sidebar {
+	display: none; }
+
+body.loggedin > .sidebar {
+	display: block;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 200px;
+	background-color: #4A8BC2; }
+
+body > .sidebar > .title {
+	height: 50px;
+	line-height: 50px;
+	font-size: 16px;
+	font-weight: 700;
+	color: white;
+	text-align: center;
+	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2); }
+
+body > .sidebar > hr {
+	margin: 0;
+	height: 1px;
+	background-color: #346C9B;
+	border: none;
+	border-bottom: 1px solid #70A3CF; }
+
+body > .sidebar a {
+	color: white; }
+
+
+/* Menu */
+
+body > .sidebar nav.menu li {
+	display: block;
+	padding: 4px 8px; }
+
+body > .sidebar nav.menu i {
+	margin-right: 6px; }
+
+body > .sidebar nav.menu a {
+	display: block;
+	padding: 4px 0 4px 12px;
+	height: 32px;
+	line-height: 22px;
+	font-size: 13px;
+	border: 1px solid transparent;
+	border-radius: 5px; }
+
+body > .sidebar nav.menu a:hover {
+	text-decoration: none;
+	background-color: #346C9B;
+	border-color: #2C5C84;
+	outline-color: white; }
+
+body > .sidebar nav.menu li.active a {
+	color: #346C9B;
+	background-color: white;
+	border-color: #2C5C84; }
+
+
+
+/*
+** Header
+*/
+
+body > header {
+	height: 51px;
+	font-size: 13px;
+	color: white;
+	background-color: #4A8BC2;
+	border-bottom: 1px solid #346C9B; }
+
+body.loggedin > header {
+	margin-left: 200px; }
+
+body > header .name {
+	margin-left: -18px;
+	text-align: center;
+	line-height: 50px;
+	font-size: 18px;
+	font-weight: 700; }
+
+body.loggedin > header .name {
+	float: left;
+	text-align: left;
+	margin-left: 18px; }
+
+body > header .block {
+	float: right;
+	margin-right: 15px;
+	padding: 0;
+	height: 50px;
+	line-height: 50px;
+	background-color: transparent;
+	border: none;
+	box-shadow: none; }
+
+body > header .logout {
+	display: none; }
+
+body.loggedin > header .logout {
+	display: block; }
+
+body > header a {
+	color: white; }
+
+body > header a:hover {
+	text-decoration: none; }
+
+body > header i {
+	margin-left: 6px; }
+
+
+
+/*
+** Main
+*/
+
+main {
+	position: absolute;
+	overflow-y: scroll;
+	top: 51px;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	padding: 16px; }
+
+body.loggedin main {
+	left: 200px; }
+
+main .filler {
+	height: 16px; }

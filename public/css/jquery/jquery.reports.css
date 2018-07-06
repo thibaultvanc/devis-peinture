@@ -1,0 +1,29 @@
+@charset "utf-8";
+/* CSS Document */
+
+/*
+** Page reports
+*/
+
+ul.reports {
+	display: block;
+	position: fixed;
+	bottom: 0;
+	right: 0;
+	margin: 0;
+	width: 400px; }
+
+ul.reports li {
+	margin: 3px;
+	padding: 5px 8px;
+	text-align: left;
+	font-weight: normal;
+	color: black;
+	list-style: disc;
+	list-style-position: inside;
+	background-color: #ffffcc;
+	border: 1px solid #ffcc33;
+	cursor: pointer; }
+
+ul.reports li.error {
+	color: red; }

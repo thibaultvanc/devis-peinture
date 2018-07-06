@@ -1,0 +1,97 @@
+@charset "utf-8";
+/* CSS Document */
+
+/*
+** Validator
+*/
+
+form.validate input[type=text],
+form.validate input[type=password],
+form.validate input[type=file],
+form.validate select,
+form.validate textarea {
+	-moz-transition: all 0.25s ease;
+	-webkit-transition: all 0.25s ease;
+	transition: all 0.25s ease; }
+
+form.validate input[type=text]:focus,
+form.validate input[type=password]:focus,
+form.validate input[type=file]:focus,
+form.validate textarea:focus
+/*form.validate select*/
+
+
+ {
+
+	-moz-box-shadow: 0 0 3px rgba(120, 120, 255, 1);
+	-webkit-box-shadow: 0 0 3px rgba(120, 120, 255, 1);
+	box-shadow: 0 0 3px rgba(120, 120, 255, 1); 
+
+
+	}
+
+
+form.validate input[type=text].valid,
+form.validate input[type=password].valid,
+form.validate input[type=file].valid,
+form.validate select.valid,
+form.validate textarea.valid {
+	/*
+	-moz-box-shadow: 0 0 3px green;
+	-webkit-box-shadow: 0 0 3px green;
+	box-shadow: 0 0 3px green;
+	/*border-color: green ;*/
+	
+	 }
+
+
+
+
+form.validate input[type=text].invalid,
+/*form.validate select.invalid,*/
+form.validate input[type=password].invalid,
+form.validate input[type=file].invalid,
+form.validate textarea.invalid 
+form.validate label.invalid {
+	-moz-box-shadow: 0 0 3px rgba(255, 0, 0, 1);
+	-webkit-box-shadow: 0 0 3px rgba(255, 0, 0, 1);
+	box-shadow: 0 0 3px rgba(255, 0, 0, 1);
+	border-color: red ; 
+}
+
+
+/*
+form.validate div.form_hint {
+	position: absolute;
+	padding: 7px 12px 7px 12px;
+	min-width: 40px;
+	color: white;
+	background-color: #3d3d3d;
+	-webkit-border-radius: 9px;
+	-moz-border-radius: 9px;
+	border-radius: 9px;
+	z-index: 1; }
+
+form.validate div.form_hint:before {
+	display: block;
+	position: absolute;
+	top: -10px;
+	left: 18px;
+	width: 0px;
+	height: 0px;
+	content: '';
+	border-width: 5px;
+	border-style: solid;
+	border-color: transparent transparent #3d3d3d transparent;
+	z-index: 1; }
+*/
+
+form.validate div.form_hint {
+	position: absolute;
+
+	min-width: 40px;
+	color: #7A7A7A;
+	/*background-color: #FFF;*/
+
+	z-index: 1; }
+

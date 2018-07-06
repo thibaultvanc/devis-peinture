@@ -1,0 +1,31 @@
+@charset "utf-8";
+/* CSS Document */
+
+/*
+** Page edit project
+*/
+
+main.projects_edit table {
+	width: 100%; }
+
+main.projects_edit table th {
+	height: 35px;
+	background-color: #e2e2f5;
+	border: 1px solid #e2e2e2; }
+
+main.projects_edit table tbody:after {
+  content: '';
+  display: block;
+  height: 15px; }
+
+main.projects_edit table td {
+	padding-left: 8px;
+	height: 35px;
+	border: 1px solid #e2e2e2; }
+
+main.projects_edit table td.aright {
+	padding-left: 0;
+	padding-right: 8px; }
+
+main.projects_edit table td.total {
+	background-color: #e2e2f5; }

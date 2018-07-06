@@ -1,0 +1,393 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+
+
+
+
+	body{
+		background: url('/img/web/background.jpg') center top fixed;
+		/*background: url('http://www.3w-and-co.com/wp-content/uploads/2014/10/Fen2-presentation.jpg') center top fixed;*/
+		margin: 0;
+		padding: 0;
+		font-family: Arial,sans-serif;
+		font-size: 12px;
+		color: #333;
+	}
+
+	.resp_no_web{
+		display: none;
+	}
+
+
+
+@media (max-width: 658px) {
+	
+
+	h1{
+		margin: 0px;
+	}
+
+	.web_no_resp {
+		
+		display: none
+
+	}
+
+	.resp_no_web{
+		display: block;
+	}
+
+	.aqal{
+		width: 100%;
+		padding-left:20px;
+		padding-top: 10px;
+	}
+
+	.aqar_resp{
+		display: block;
+	}
+
+
+	body{
+		background: url('/img/web/background-uni.jpg') center top fixed;
+		background-color: #F1F1F1 ;
+		margin: 0;
+		padding: 0;
+		font-family: Arial,sans-serif;
+		font-size: 12px;
+		color: #333;
+	}
+
+
+	
+
+
+}
+
+
+	.cnil{
+		width: 90%;
+		color: #EEE;
+		border : 1px solid #EEE;
+		color: grey;
+		padding-left: 5px;
+		padding-right: 5px;
+		/*margin-top: 20px;
+		margin-bottom: 20px;*/
+
+	}
+
+/*
+** Page Budget Step1
+*/
+
+main.budget_step1 form li label {
+	display: block;
+	padding: 0 8px;
+	height: 50px;
+	border-radius: 14px; }
+
+main.budget_step1 form li label.remark {
+	background-color: #f1f6e2;	}
+
+main.budget_step1 form li .name {
+	float: left;
+	padding-right: 24px;
+	width: 38%;
+	line-height: 50px;
+	text-align: right;
+	font-size: 15px;
+	font-weight: bold; }
+
+main.budget_step1 form li .field {
+	float: right;
+	padding-top: 8px;
+	padding-right: 3px;
+	width: 61%; }
+
+
+	.dimension_input {
+		
+		width:125px !important;
+	}
+
+
+
+
+@media (max-width: 658px) {
+	main.budget_step1 form li {
+		padding-bottom: 8px;
+		background-color: #F6F6F6;
+		 }
+
+	main.budget_step1 form li label.remark {
+	background-color: #E7E9DB;	}	 
+		 
+	main.budget_step1 form li label {
+		padding-top: 6px;
+		padding-bottom: 12px;
+		height: auto; }
+
+	main.budget_step1 form li .name {
+		float: none;
+		width: auto;
+		line-height: normal;
+		text-align: left; }
+
+	main.budget_step1 form li .field {
+		float: none;
+		width: auto; }
+
+/*@media (max-width: 620px) { /*496*/
+	main.budget_step1 form li button {
+		float: none !important;
+		margin-bottom: 12px; }
+
+	main.budget_step1 ul.steps li:nth-child(2) {
+	display: none }	
+
+	main.budget_step1 ul.steps li:nth-child(3) {
+	display: none }	
+
+	.dimension_input {
+		
+		width: 126px !important;
+	}
+
+
+	
+/*}*/
+}
+
+
+
+
+
+main.budget_step1 form li .field input,
+main.budget_step1 form li .field select {
+	height: 34px; }
+
+main.budget_step1 form ul.fields:nth-child(2) .fa-times {
+	display: none; }
+
+
+
+main.budget_step1 form li button {
+		margin-bottom: 12px; }
+
+
+
+form li .validy {
+		margin-left: 35px;
+}
+
+@media (max-width: 658px) {
+	 form li button {
+			float: center;
+	}
+
+	 form li .validy {
+		margin-left: 0px;
+}
+}		 
+
+
+
+
+
+
+
+
+
+/*
+** Page Budget Step2
+*/
+
+main.budget_step2 ul.steps li:nth-child(2) {
+	color: white;
+	background: #93b726 url('/img/web/steps/number2_active.png') no-repeat 10px center; }
+
+main.budget_step2 form li label {
+	display: block;
+	padding: 0 8px;
+	height: 50px;
+	border-radius: 14px; }
+
+main.budget_step2 form li .name {
+	float: left;
+	padding-right: 24px;
+	width: 38%;
+	line-height: 50px;
+	text-align: right;
+	font-size: 15px;
+	font-weight: bold; }
+
+main.budget_step2 form li .field {
+	float: right;
+	padding-top: 8px;
+	padding-right: 3px;
+	width: 61%; }
+
+@media (max-width: 658px) {
+	main.budget_step2 form li {
+		padding-bottom: 8px;
+		background-color: #F6F6F6; }
+
+	main.budget_step2 form li label {
+		padding-top: 6px;
+		padding-bottom: 12px;
+		height: auto; }
+
+	main.budget_step2 form li .name {
+		float: none;
+		width: auto;
+		line-height: normal;
+		text-align: left; }
+
+	main.budget_step2 form li .field {
+		float: none;
+		width: auto; }
+
+
+	main.budget_step2 ul.steps li:nth-child(1) {
+	display: none }	
+
+	main.budget_step2 ul.steps li:nth-child(3) {
+	display: none }		
+
+
+    main.budget_step2 form li button {
+	  float: center;
+	}
+
+
+}
+
+main.budget_step2 form li .field input,
+main.budget_step2 form li .field select {
+	height: 34px; }
+
+
+
+/*
+** Page Budget Step3
+*/
+
+main.budget_step3 ul.steps li:nth-child(2) {
+	color: white;
+	background: #93b726 url('/img/web/steps/number2_active.png') no-repeat 10px center; }
+
+main.budget_step3 ul.steps li:nth-child(3) {
+	color: white;
+	background: #8db021 url('/img/web/steps/number3_active.png') no-repeat 10px center; }
+
+main.budget_step3 .budget {
+	margin-bottom: 12px;
+	padding: 13px 8px;
+	font-family: Arial;
+	font-weight: bold;
+	font-size: 20px;
+	text-align: center;
+	background-color: #f3f3f3;
+	border-radius: 5px; }
+
+main.budget_step3 ul.resume {
+	overflow: hidden;
+	margin-bottom: 25px; }
+
+main.budget_step3 ul.resume li {
+	float: left;
+	margin-right: 1%;
+	padding: 13px 0;
+	text-align: center;
+	background-color: #f1f6e2;
+	border-radius: 5px; }
+
+main.budget_step3 ul.resume li h2 {
+	margin: 8px 0 4px 0;
+	font-size: 13px;
+	font-weight: normal; }
+
+main.budget_step3 ul.resume li div {
+	font-size: 18px;
+	font-weight: bold; }
+
+main.budget_step3 ul.resume li:last-child {
+	margin-right: 0; }
+
+main.budget_step3 h3 {
+	margin-bottom: 6px; }
+
+main.budget_step3 table th {
+	height: 35px;
+	background-color: #f0f5e2;
+	border: 1px solid #e2e2e2; }
+
+main.budget_step3 table tbody:after {
+  content: '';
+  display: block;
+  height: 15px; }
+
+main.budget_step3 table td {
+	padding-left: 8px;
+	height: 35px;
+	border: 1px solid #e2e2e2; }
+
+main.budget_step3 table td.aright {
+	padding-left: 0;
+	padding-right: 8px; }
+
+main.budget_step3 table td.total {
+	background-color: #f0f5e2; }
+
+.buttons .type1{
+    margin-left: 39.3%;
+    text-align: left;
+}
+
+@media (max-width: 620px) {
+
+
+
+	main.budget_step3 ul.resume li {
+		height: 110px;
+		background-color: #f1f6e2;
+		 }
+
+	main.budget_step3 .budget {
+		font-size: 13px; }
+
+	main.budget_step3 ul.resume li div {
+		font-size: 14px; }
+
+	main.budget_step3 ul.steps li:nth-child(1) {
+	display: none }	
+
+	main.budget_step3 ul.steps li:nth-child(2) {
+	display: none }		
+	ul.fields:after {
+	height: 0px; }
+	ul.buttons li{
+		-webkit-border-bottom-right-radius: 6px;
+		-webkit-border-bottom-left-radius: 6px;
+		-moz-border-radius-bottomright: 6px;
+		-moz-border-radius-bottomleft: 6px;
+		border-bottom-right-radius: 6px;
+		border-bottom-left-radius: 6px;
+		text-align : center;
+	}
+	.grid12 .nmr {
+		margin-left : 0;
+	}
+	ul.buttons li{
+		text-align : center;
+	}
+	ul.buttons .type1{
+		margin-left: 0%;
+		text-align: center;
+	}
+}
+
+
