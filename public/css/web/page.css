@@ -281,7 +281,7 @@ main.budget_step3 ul.steps li:nth-child(2) {
 
 main.budget_step3 ul.steps li:nth-child(3) {
 	color: white;
-	background: #8db021 url('/img/web/steps/number3_active.png') no-repeat 10px center; }
+	background: #ed145b url('/img/web/steps/number3_active.png') no-repeat 10px center; }
 
 main.budget_step3 .budget {
 	margin-bottom: 12px;

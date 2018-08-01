@@ -17,7 +17,7 @@ if ($contact) {
 
 <p>Peinture-direct vous propose un outils exclusif pour rédiger vos devus pour chiffrer les travaux de peinture de vos clients. Présentez  maintenant à vos clients et prospects des devis clairs, précis et <b>professionnels</b>. Faîtes la différence sur le papier. Votre travail sur le chantier fera le reste !</p>
 
-@include('web.budget.steps')
+@include('admin.budget.steps')
 
 
 <?php //include app_path() .'/views/web/budget/steps.php'; ?>

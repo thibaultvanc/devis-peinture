@@ -1,5 +1,6 @@
 <?php namespace App\Http\Controllers\Admin;
 
+use App\Project;
 use App\Http\Controllers\Controller;
 
 class ProjectController extends Controller
@@ -9,25 +10,25 @@ class ProjectController extends Controller
 
     public function _list()
     {
-        $this->layout->route = 'projects_list';
-        $this->layout->menu = 'projects';
-        $this->layout->content = \View::make('admin.projects.list');
+        $route = 'projects_list';
+        $menu = 'projects';
+        return \View::make('admin.projects.list', compact('menu'));
     }
 
 
     public function edit($id = null)
     {
-        $this->layout->route = 'projects_edit';
-        $this->layout->menu = 'projects';
-        $this->layout->content = \View::make('admin.projects.edit')->with([
-            'project' => $id !== null? \Project::find($id) : new \Project
+        $route = 'projects_edit';
+        return \View::make('admin.projects.edit')->with([
+            'project' => $id !== null? Project::find($id) : new Project,
+            'menu' => 'projects'
         ]);
     }
 
 
     public function save()
     {
-        $project = \Project::find(request('id'));
+        $project = Project::find(request('id'));
         $project->type = request('type');
         $project->user_id = request('user_id');
 
@@ -62,7 +63,7 @@ class ProjectController extends Controller
         $response = [];
 
         if (request()->has('id')) {
-            $project = \Project::find(request('id'));
+            $project = Project::find(request('id'));
 
             if (!$project->delete()) {
                 \Session::push('reports', (object) [
@@ -79,7 +80,7 @@ class ProjectController extends Controller
                 $response['redirect'] = '/admin/projects/list';
             }
         } elseif (request()->has('selected') and count(request('selected'))) {
-            \Project::destroy(request('selected'));
+            Project::destroy(request('selected'));
 
             \Session::push('reports', (object) [
                 'type' => 'info',

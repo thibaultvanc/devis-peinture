@@ -1,9 +1,15 @@
+@extends('admin.layout')
+
+@section('route', 'user_list')
+
+@section('content')
+
 <h1>Users list</h1>
 
 <div class="block">
 	<div class="aright">
-		<form method="post" action="javascript: void(0);"><?
-			$filter = isset($filtering->users)? $filtering->users : (object) []; ?>
+		<form method="post" action="javascript: void(0);"><?php
+            $filter = isset($filtering->users)? $filtering->users : (object) []; ?>
 
 			<label>Search: <input type="text" name="name" value="<?= (isset($filter->name)? $filter->name : '') ?>" style="width: 300px;"></label>
 			<button onclick="$('table[data-rel=users]').table('filter', this.form);"><i class="fa fa-search" style="margin: 0;"></i></button>
@@ -23,32 +29,33 @@
 				</tr>
 			</thead>
 
-			<tbody><?
-				$sort = isset($sorting->users)? $sorting->users : (object) [
-					'field' => 'name',
-					'mode' => 'asc'
-				];
+			<tbody><?php
+                $sort = isset($sorting->users)? $sorting->users : (object) [
+                    'field' => 'name',
+                    'mode' => 'asc'
+                ];
 
-				$users = User::orderBy($sort->field, $sort->mode);
+                $users = User::orderBy($sort->field, $sort->mode);
 
-				if (isset($filter->name)) {
-					$users = $users->where('name', 'like', '%'. $filter->name .'%')
-						->orWhere('surname', 'like', '%'. $filter->name .'%')
-						->orWhere('email', 'like', '%'. $filter->name .'%');
-				}
+                if (isset($filter->name)) {
+                    $users = $users->where('name', 'like', '%'. $filter->name .'%')
+                        ->orWhere('surname', 'like', '%'. $filter->name .'%')
+                        ->orWhere('email', 'like', '%'. $filter->name .'%');
+                }
 
-				$users = $users->paginate(40);
-				foreach ($users as $user) {
-					$onclick = '$.browser.redirect(\'/admin/users/edit/'. $user->id .'#tab-properties\');'; ?>
+                $users = $users->paginate(40);
+                foreach ($users as $user) {
+                    $onclick = '$.browser.redirect(\'/admin/users/edit/'. $user->id .'#tab-properties\');'; ?>
 					<tr>
 						<td class="selected"><input type="checkbox" value="<?= $user->id ?>" name="selected[]"></td>
 						<td onclick="<?= $onclick ?>"><?= $user->name ?></td>
 						<td onclick="<?= $onclick ?>"><?= $user->surname ?></td>
 						<td onclick="<?= $onclick ?>"><?= $user->email ?></td>
-						<td onclick="<?= $onclick ?>"><?= datehlp::rewrite($user->created_at, 'Y-m-d H:i:s', 'd/m/Y') ?></td>
+						<td onclick="<?= $onclick ?>"><?= $user->created_at->format('d/m/Y') ?></td>
 						<td onclick="<?= $onclick ?>"><i class="fa fa-pencil"></i></td>
-					</tr><?
-				} ?>
+					</tr><?php
+
+                } ?>
 			</tbody>
 
 			<tfoot>
@@ -67,3 +74,6 @@
 		</table>
 	</form>
 </div>
+@endsection
+
+

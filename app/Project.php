@@ -10,6 +10,7 @@ use App\TaskType3;
 class Project extends \Eloquent
 {
     protected $table = 'projects';
+    protected $dates = ['created_at', 'updated_at'];
 
 
     public function user()

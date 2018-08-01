@@ -1,3 +1,9 @@
+@extends('admin.layout')
+
+@section('route', 'user_edit')
+
+@section('content')
+
 <h1>Editer project</h1>
 
 <ul class="tabs fclear fright">
@@ -10,8 +16,8 @@
 <div id="tab-properties" class="block tab">
 	<form method="post" action="javascript: void(0);" data-rel="project">
 		<div class="grid12">
-			<label class="span6">Created: <span style="color: black; font-weight: normal;"><?= datehlp::rewrite($project->created_at, 'Y-m-d H:i:s', 'd/m/Y') ?></span></label>
-			<label class="span6">Updated: <span style="color: black; font-weight: normal;"><?= datehlp::rewrite($project->updated_at, 'Y-m-d H:i:s', 'd/m/Y') ?></span></label>
+			<label class="span6">Created: <span style="color: black; font-weight: normal;"><?= $project->created_at->format('d/m/Y') ?></span></label>
+			<label class="span6">Updated: <span style="color: black; font-weight: normal;"><?= $project->updated_at->format('d/m/Y') ?></span></label>
 		</div>
 		<div class="spacer"></div>
 
@@ -24,18 +30,18 @@
 		<div class="grid12">
 			<label class="span6">Délai
 				<select name="delay" size="1" data-required="true">
-					<option value="">Choisissez</option><?
+					<option value="">Choisissez</option><?php
 					foreach (Project::get_delays() as $delay) { ?>
-						<option value="<?= $delay ?>"<?= ($project->delay == $delay? ' selected' : '') ?>><?= $delay ?></option><?
+						<option value="<?= $delay ?>"<?= ($project->delay == $delay? ' selected' : '') ?>><?= $delay ?></option><?php
 					} ?>
 				</select>
 			</label>
 
 			<label class="span6">Objectif
 				<select name="goal" size="1" data-required="true">
-					<option value="">Choisissez</option><?
+					<option value="">Choisissez</option><?php
 					foreach (Project::get_goals() as $goal) { ?>
-						<option value="<?= $goal ?>"<?= ($project->goal == $goal? ' selected' : '') ?>><?= $goal ?></option><?
+						<option value="<?= $goal ?>"<?= ($project->goal == $goal? ' selected' : '') ?>><?= $goal ?></option><?php
 					} ?>
 				</select>
 			</label>
@@ -43,9 +49,9 @@
 		<div class="spacer"></div>
 
 		<div class="grid12">
-			<div class="span12 buttonset aright"><?
+			<div class="span12 buttonset aright"><?php
 				if ($project->exists) { ?>
-					<button onclick="$(this.form).form('send', {'to': '/admin/projects/delete', 'confirm': 'Are you sure to delete this project?', 'mode': 'ajax'});"><i class="fa fa-times"></i>Supprimer</button><?
+					<button onclick="$(this.form).form('send', {'to': '/admin/projects/delete', 'confirm': 'Are you sure to delete this project?', 'mode': 'ajax'});"><i class="fa fa-times"></i>Supprimer</button><?php
 				} ?>
 				<button onclick="$(this.form).form('send', {'to': '/admin/projects/save', 'mode': 'ajax'});"><i class="fa fa-circle"></i>Enregistrer</button>
 			</div>
@@ -59,14 +65,14 @@
 </div>
 
 <div id="tab-tasks" class="block tab">
-	<form method="post" action="javascript: void(0);" data-rel="project"><?
+	<form method="post" action="javascript: void(0);" data-rel="project"><?php
 		if ($project->type == 1) {
 			foreach ($project->tasks as $task) { ?>
 				<div class="grid12">
 					<label class="span3">Piece
-						<select name="task[<?= $task->id ?>][room]" size="1" onchange="budget.render_form();"><?
+						<select name="task[<?= $task->id ?>][room]" size="1" onchange="budget.render_form();"><?php
 							foreach (TaskType1::get_rooms() as $value => $text) { ?>
-								<option value="<?= $value ?>"<?= ($task->room == $value? 'selected' : '') ?>><?= $text ?></option><?
+								<option value="<?= $value ?>"<?= ($task->room == $value? 'selected' : '') ?>><?= $text ?></option><?php
 							} ?>
 						</select>
 					</label>
@@ -87,9 +93,9 @@
 
 				<div class="grid12">
 					<label class="span3">Type de prestation
-						<select name="task[<?= $task->id ?>][target]" size="1"><?
+						<select name="task[<?= $task->id ?>][target]" size="1"><?php
 							foreach (TaskType1::get_targets() as $value => $text) { ?>
-								<option value="<?= $value ?>"<?= ($task->target == $value? 'selected' : '') ?>><?= $text ?></option><?
+								<option value="<?= $value ?>"<?= ($task->target == $value? 'selected' : '') ?>><?= $text ?></option><?php
 							} ?>
 						</select>
 					</label>
@@ -110,38 +116,38 @@
 
 				<div class="grid12">
 					<label class="span3">Préparation des murs
-						<select name="task[<?= $task->id ?>][wall_task]" size="1" onchange="budget.render_form();"><?
+						<select name="task[<?= $task->id ?>][wall_task]" size="1" onchange="budget.render_form();"><?php
 							foreach (TaskType1::get_wall_tasks() as $value => $text) { ?>
-								<option value="<?= $value ?>"<?= ($task->wall_task == $value? 'selected' : '') ?>><?= $text ?></option><?
+								<option value="<?= $value ?>"<?= ($task->wall_task == $value? 'selected' : '') ?>><?= $text ?></option><?php
 							} ?>
 						</select>
 					</label>
 
 					<label class="span3">Etat des murs
-						<select name="task[<?= $task->id ?>][wall_status]" size="1"><?
+						<select name="task[<?= $task->id ?>][wall_status]" size="1"><?php
 							foreach (TaskType1::get_wall_statuses() as $value => $text) { ?>
-								<option value="<?= $value ?>"<?= ($task->wall_status == $value? 'selected' : '') ?>><?= $text ?></option><?
+								<option value="<?= $value ?>"<?= ($task->wall_status == $value? 'selected' : '') ?>><?= $text ?></option><?php
 							} ?>
 						</select>
 					</label>
 
 					<label class="span3">Ancien revêtement
-						<select name="task[<?= $task->id ?>][old_coating]" size="1"><?
+						<select name="task[<?= $task->id ?>][old_coating]" size="1"><?php
 							foreach (TaskType1::get_old_coatings() as $value => $text) { ?>
-								<option value="<?= $value ?>"<?= ($task->old_coating == $value? 'selected' : '') ?>><?= $text ?></option><?
+								<option value="<?= $value ?>"<?= ($task->old_coating == $value? 'selected' : '') ?>><?= $text ?></option><?php
 							} ?>
 						</select>
 					</label>
 
 					<label class="span3">Finition souhaitée
-						<select name="task[<?= $task->id ?>][finish]"><?
+						<select name="task[<?= $task->id ?>][finish]"><?php
 							foreach (TaskType1::get_finishes() as $value => $text) { ?>
-								<option value="<?= $value ?>"<?= ($task->finish == $value? 'selected' : '') ?>><?= $text ?></option><?
+								<option value="<?= $value ?>"<?= ($task->finish == $value? 'selected' : '') ?>><?= $text ?></option><?php
 							} ?>
 						</select>
 					</label>
 				</div>
-				<div class="spacer"></div><?
+				<div class="spacer"></div><?php
 			}
 
 		} elseif ($project->type == 2) {
@@ -150,13 +156,13 @@
 			<div class="grid12 maximized">
 				<label class="span2">Façade
 					<input type="text" name="walls" value="<?= count($task->surfaces) ?>" onchange="budget.update_surfaces();" data-required="true" data-matches="^[0-9]+$" data-greater="0">
-				</label><?
+				</label><?php
 
 				$counter = 1;
 				foreach ($task->surfaces as $surface) { ?>
 					<label class="span1">Mur <span class="num"><?= $counter ?></span>
 						<input type="text" name="surface[<?= $surface->id ?>][surface]" value="<?= $surface->surface ?>" data-required="true" data-matches="^[0-9\.\,]+$" data-greater="0">
-					</label><?
+					</label><?php
 
 					$counter++;
 				} ?>
@@ -177,22 +183,22 @@
 				</label>
 
 				<label class="span3">Etat général des murs
-					<select name="task[<?= $task->id ?>][wall_status]" size="1"><?
+					<select name="task[<?= $task->id ?>][wall_status]" size="1"><?php
 						foreach (TaskType2::get_wall_statuses() as $value => $text) { ?>
-							<option value="<?= $value ?>"<?= ($task->wall_status == $value? 'selected' : '') ?>><?= $text ?></option><?
+							<option value="<?= $value ?>"<?= ($task->wall_status == $value? 'selected' : '') ?>><?= $text ?></option><?php
 						} ?>
 					</select>
 				</label>
 
 				<label class="span3">Finition souhaitée
-					<select name="task[<?= $task->id ?>][finish]" size="1"><?
+					<select name="task[<?= $task->id ?>][finish]" size="1"><?php
 						foreach (TaskType2::get_finishes() as $value => $text) { ?>
-							<option value="<?= $value ?>"<?= ($task->finish == $value? 'selected' : '') ?>><?= $text ?></option><?
+							<option value="<?= $value ?>"<?= ($task->finish == $value? 'selected' : '') ?>><?= $text ?></option><?php
 						} ?>
 					</select>
 				</label>
 			</div>
-			<div class="spacer"></div><?
+			<div class="spacer"></div><?php
 
 		} elseif ($project->type == 3) {
 			$task = $project->tasks[0]; ?>
@@ -200,13 +206,13 @@
 			<div class="grid12 maximized">
 				<label class="span2">Façade
 					<input type="text" name="walls" value="<?= count($task->surfaces) ?>" onchange="budget.update_surfaces();" data-required="true" data-matches="^[0-9]+$" data-greater="0">
-				</label><?
+				</label><?php
 
 				$counter = 1;
 				foreach ($task->surfaces as $surface) { ?>
 					<label class="span1">Mur <span class="num"><?= $counter ?></span>
 						<input type="text" name="surface[<?= $surface->id ?>][surface]" value="<?= $surface->surface ?>" data-required="true" data-matches="^[0-9\.\,]+$" data-greater="0">
-					</label><?
+					</label><?php
 
 					$counter++;
 				} ?>
@@ -227,22 +233,22 @@
 				</label>
 
 				<label class="span3">Revêtement des murs
-					<select name="task[<?= $task->id ?>][wall_coating]" size="1"><?
+					<select name="task[<?= $task->id ?>][wall_coating]" size="1"><?php
 						foreach (TaskType3::get_wall_coatings() as $value => $text) { ?>
-							<option value="<?= $value ?>"<?= ($task->wall_coating == $value? 'selected' : '') ?>><?= $text ?></option><?
+							<option value="<?= $value ?>"<?= ($task->wall_coating == $value? 'selected' : '') ?>><?= $text ?></option><?php
 						} ?>
 					</select>
 				</label>
 
 				<label class="span3">Finition souhaitée
-					<select name="task[<?= $task->id ?>][finish]" size="1"><?
+					<select name="task[<?= $task->id ?>][finish]" size="1"><?php
 						foreach (TaskType3::get_finishes() as $value => $text) { ?>
-							<option value="<?= $value ?>"<?= ($task->finish == $value? 'selected' : '') ?>><?= $text ?></option><?
+							<option value="<?= $value ?>"<?= ($task->finish == $value? 'selected' : '') ?>><?= $text ?></option><?php
 						} ?>
 					</select>
 				</label>
 			</div>
-			<div class="spacer"></div><?
+			<div class="spacer"></div><?php
 		} ?>
 
 		<div class="grid12">
@@ -267,10 +273,10 @@
 				<th style="width: 15%;">Prix unitaire</th>
 				<th style="width: 15%;">Prix HT</th>
 			</tr>
-		</thead><?
+		</thead><?php
 
 		foreach ($project->tasks as $task) { ?>
-			<tbody><?
+			<tbody><?php
 				foreach ($task->services() as $service) { ?>
 					<tr>
 						<td><?= $service->element ?></td>
@@ -278,9 +284,9 @@
 						<td class="aright"><?= $service->qtty ?></td>
 						<td class="aright"><?= number_format($service->price, 2, ',', ' ') ?> &euro;</td>
 						<td class="aright"><?= number_format($service->amount, 2, ',', ' ') ?> &euro;</td>
-					</tr><?
+					</tr><?php
 				} ?>
-			</tbody><?
+			</tbody><?php
 		} ?>
 
 		<tfoot>
@@ -328,3 +334,4 @@
 		}
 	}
 </script>
+@endsection

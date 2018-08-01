@@ -1,3 +1,10 @@
+@extends('admin.layout')
+
+@section('route', 'user_edit')
+
+@section('content')
+
+
 <h1><?= ($user->exists? 'Editer' : 'Nouveau') ?> user</h1>
 
 <ul class="tabs fclear fright">
@@ -7,13 +14,13 @@
 <div class="fclear"></div>
 
 <div id="tab-properties" class="block tab">
-	<form method="post" action="javascript: void(0);" data-rel="user"><?
+	<form method="post" action="javascript: void(0);" data-rel="user"><?php
 		if ($user->exists) { ?>
 			<div class="grid12">
-				<label class="span6">Created: <span style="color: black; font-weight: normal;"><?= datehlp::rewrite($user->created_at, 'Y-m-d H:i:s', 'd/m/Y') ?></span></label>
-				<label class="span6">Updated: <span style="color: black; font-weight: normal;"><?= datehlp::rewrite($user->updated_at, 'Y-m-d H:i:s', 'd/m/Y') ?></span></label>
+				<label class="span6">Created: <span style="color: black; font-weight: normal;"><?= optional($user->created_at)->format('d/m/Y') ?></span></label>
+				<label class="span6">Updated: <span style="color: black; font-weight: normal;"><?= optional($user->updated_at)->format('d/m/Y') ?></span></label>
 			</div>
-			<div class="spacer"></div><?
+			<div class="spacer"></div><?php
 		} ?>
 
 		<div class="grid12">
@@ -67,9 +74,9 @@
 		<div class="spacer"></div>
 
 		<div class="grid12">
-			<div class="span12 buttonset aright"><?
+			<div class="span12 buttonset aright"><?php
 				if ($user->exists) { ?>
-					<button onclick="$(this.form).form('send', {'to': '/admin/users/delete', 'confirm': 'Are you sure to delete this user?', 'mode': 'ajax'});"><i class="fa fa-times"></i>Supprimer</button><?
+					<button onclick="$(this.form).form('send', {'to': '/admin/users/delete', 'confirm': 'Are you sure to delete this user?', 'mode': 'ajax'});"><i class="fa fa-times"></i>Supprimer</button><?php
 				} ?>
 				<button onclick="$(this.form).form('send', {'to': '/admin/users/save', 'mode': 'ajax'});"><i class="fa fa-circle"></i>Enregistrer</button>
 			</div>
@@ -78,7 +85,7 @@
 	</form>
 </div>
 
-<div id="tab-projects" class="block tab"><?
+<div id="tab-projects" class="block tab"><?php
 	if ($user->exists) { ?>
 		<form method="post" action="javascript: void(0);">
 			<table class="list editable" data-rel="projects">
@@ -93,7 +100,7 @@
 					</tr>
 				</thead>
 
-				<tbody><?
+				<tbody><?php
 					$sort = isset($sorting->projects)? $sorting->projects : (object) [
 						'field' => 'projects.created_at',
 						'mode' => 'desc'
@@ -122,13 +129,13 @@
 						$onclick = '$.browser.redirect(\'/admin/projects/edit/'. $project->id .'#tab-properties\');'; ?>
 						<tr>
 							<td class="selected"><input type="checkbox" value="<?= $project->id ?>" name="selected[]"></td>
-							<td onclick="<?= $onclick ?>"><?= datehlp::rewrite($project->created_at, 'Y-m-d H:i:s', 'd/m/Y') ?></td>
+							<td onclick="<?= $onclick ?>"><?= $project->created_at ?></td>
 							<td onclick="<?= $onclick ?>"><?= Project::get_types()[$project->type] ?></td>
 							<td onclick="<?= $onclick ?>"><?= $project->num_tasks ?></td>
 							<td onclick="<?= $onclick ?>"><?= number_format($project->total_surface, 2, ',', ' ') ?> m<sup>2</sup></td>
 							<td onclick="<?= $onclick ?>"><?= number_format($project->total_amount, 2, ',', ' ') ?> &euro;</td>
 							<td onclick="<?= $onclick ?>"><i class="fa fa-pencil"></i></td>
-						</tr><?
+						</tr><?php
 					} ?>
 				</tbody>
 
@@ -145,15 +152,15 @@
 					</tr>
 				</tfoot>
 			</table>
-		</form><?
+		</form><?php
 	} ?>
 </div>
 
 <script>
 	$(function() {
-		$('main').tabs({<?
+		$('main').tabs({<?php
 			if (!$user->exists) { ?>
-				disabled: [1],<?
+				disabled: [1],<?php
 			} ?>
 
 			create: function(event, element) {
@@ -166,3 +173,4 @@
 		});
 	});
 </script>
+@endsection

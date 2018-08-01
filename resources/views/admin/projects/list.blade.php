@@ -1,8 +1,14 @@
+@extends('admin.layout')
+
+
+
+@section('content')
+
 <h1>Projects list</h1>
 
 <div class="block">
 	<div class="aright">
-		<form method="post" action="javascript: void(0);"><?
+		<form method="post" action="javascript: void(0);"><?php
 			$filter = isset($filtering->projects)? $filtering->projects : (object) []; ?>
 
 			<label>Search: <input type="text" name="name" value="<?= (isset($filter->name)? $filter->name : '') ?>" style="width: 300px;"></label>
@@ -26,7 +32,7 @@
 				</tr>
 			</thead>
 
-			<tbody><?
+			<tbody><?php
 				$sort = isset($sorting->projects)? $sorting->projects : (object) [
 					'field' => 'projects.created_at',
 					'mode' => 'desc'
@@ -56,7 +62,7 @@
 					$onclick = '$.browser.redirect(\'/admin/projects/edit/'. $project->id .'#tab-properties\');'; ?>
 					<tr>
 						<td class="selected"><input type="checkbox" value="<?= $project->id ?>" name="selected[]"></td>
-						<td onclick="<?= $onclick ?>"><?= datehlp::rewrite($project->created_at, 'Y-m-d H:i:s', 'd/m/Y') ?></td>
+						<td onclick="<?= $onclick ?>"><?= $project->created_at ?></td>
 						<td onclick="<?= $onclick ?>"><?= $project->name ?></td>
 						<td onclick="<?= $onclick ?>"><?= $project->surname ?></td>
 						<td onclick="<?= $onclick ?>"><?= Project::get_types()[$project->type] ?></td>
@@ -64,7 +70,7 @@
 						<td onclick="<?= $onclick ?>"><?= number_format($project->total_surface, 2, ',', ' ') ?> m<sup>2</sup></td>
 						<td onclick="<?= $onclick ?>"><?= number_format($project->total_amount, 2, ',', ' ') ?> &euro;</td>
 						<td onclick="<?= $onclick ?>"><i class="fa fa-pencil"></i></td>
-					</tr><?
+					</tr><?php
 				} ?>
 			</tbody>
 
@@ -83,3 +89,4 @@
 		</table>
 	</form>
 </div>
+@endsection

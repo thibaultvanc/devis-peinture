@@ -24,6 +24,5 @@ Route::post('/tasks/add', 'TaskController@add');
 Route::post('/tasks/save', 'TaskController@save');
 Route::post('/tasks/delete', 'TaskController@delete');
 
-Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');

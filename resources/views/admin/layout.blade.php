@@ -10,7 +10,7 @@
 		<title>Admin panel</title>
 
 		<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/normalize/2.1.3/normalize.min.css">
-		<link rel="stylesheet" href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous">
 		<link rel="stylesheet" href="/css/admin/base.css">
 		<link rel="stylesheet" href="/css/admin/structure.css">
 		<link rel="stylesheet" href="/css/admin/core.css">
@@ -21,29 +21,47 @@
 		<script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.0/jquery.min.js"></script>
 	</head>
 
-	<body class="<?= ($user->exists? 'loggedin' : '') ?>">
+	<body class="<?= (Auth::user()->exists? 'loggedin' : '') ?>">
 		<!--[if lt IE 7]>
 			<p class="chromeframe">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">activate Google Chrome Frame</a> to improve your experience.</p>
 		<![endif]-->
 
-		<header class="fclear">
-			<div class="name">PeintureDiscount</div>
-			<div class="block logout"><a href="/admin/users/logout" title="Logout"><?= $user->email ?><i class="fa fa-sign-out"></i></a></div>
+		
+			
+
+			
+			<header class="fclear">
+				<div class="name">
+						Nom Projet
+				</div>
+				<div class="block logout">
+					<a class="" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"> {{ __('Logout') }} <i class="fa fa-power-off"></i> </a>
+		
+				 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+					 @csrf
+				 </form>
+				
+			</div>
 		</header>
 
+
 		<div class="sidebar">
-			<div class="title">Admin panel</div>
+			<div class="title">
+					<i style="color:#4A8BC2" class="fa fa-paint-brush"></i>
+					<span style="color:#ed145b">devis</span> <span style="color:#4A8BC2">Peinure</span>
+			</div>
 			<hr>
 			<nav class="menu">
 				<ul>
+					
 					<li<?= ($menu == 'users'? ' class="active"' : '') ?>><a href="/admin/users/list"><i class="fa fa-users"></i> Users</a></li>
 					<li<?= ($menu == 'projects'? ' class="active"' : '') ?>><a href="/admin/projects/list"><i class="fa fa-briefcase"></i> Projects</a></li>
 				</ul>
 			</nav>
 		</div>
 
-		<main class="<?= $route ?>">
-			<?= $content ?>
+		<main class="@yield('route')">
+				@yield('content')
 			<div class="filler"></div>
 		</main>
 
@@ -57,9 +75,9 @@
 		<script src="/js/jquery/jquery.table.js"></script>
 		<script src="/js/jquery/jquery.reports.js"></script>
 		<script src="/js/jquery/jquery.switcher.js"></script>
-		<script src="/js/admin/core.js"></script><?
-		foreach (Session::get('scripts', []) as $script) { ?>
-			<script src="<?= $script ?>"></script><?
-		} ?>
+		<script src="/js/admin/core.js"></script>
+		@foreach (Session::get('scripts', []) as $script)
+			<script src="<?= $script ?>"></script>
+		@endforeach
 	</body>
 </html>

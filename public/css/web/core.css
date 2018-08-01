@@ -569,7 +569,7 @@ ul.steps li p {
 
 ul.steps li:nth-child(1) {
 	color: white;
-	background: #99be29 url('/img/web/steps/number1_active.png') no-repeat 10px center;
+	background: #ed145b url('/img/web/steps/number1_active.png') no-repeat 10px center;
 	z-index: 1; }
 
 ul.steps li:nth-child(2) {

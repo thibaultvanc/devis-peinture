@@ -5,7 +5,7 @@
   width: auto;
   max-width: 500px;
   margin: 20px auto;
-  border:3px solid #99be29;
+  border:3px solid #ed145b;
   border-radius: 7px;
 }
 
@@ -153,7 +153,7 @@ button::-moz-focus-inner {
     top: 1px; }
 
 .mfp-close-btn-in .mfp-close {
-  color: #99be29; }
+  color: #ed145b; }
 
 .mfp-image-holder .mfp-close, .mfp-iframe-holder .mfp-close {
   color: #FFF;

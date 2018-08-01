@@ -1,5 +1,5 @@
 <?php 
-namespace App\Http\Controllers\Web;
+namespace App\Http\Controllers\Admin;
 
 use App\User;
 use App\Project;

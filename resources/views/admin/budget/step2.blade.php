@@ -10,7 +10,7 @@
 
 <p>Réalisez une simulation du prix de vos travaux de peinture avec notre outil d’estimation en ligne. Remplissez notre formulaire en 2 minutes et recevez immédiatement votre devis estimatif. Après avoir obtenu votre estimation vous serez contacté par un technico commercial dédié à votre projet.</p>
 
-@include('web.budget.steps')
+@include('admin.budget.steps')
 
 <form method="post" action="javascript: void(0);" data-rel="step2">
 	@csrf
